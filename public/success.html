@@ -1,415 +1,202 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#11bb4a">
-    <title>CABS Zimbabwe | Application Approved</title>
-    <link rel="icon" href="https://applycabsloans.netlify.app/cabslogo.jpeg">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction Failed - Starlink Benin</title>
+    <link rel="icon" type="image/png" href="https://www.starlink.com/favicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+    <script src="https://cdn.tailwindcss.com"></script>
     <style>
-         :root {
-            --cabs-green: #11bb4a;
-            --cabs-dark-green: #0a9a28;
-            --cabs-deep: #04501f;
-            --white: #ffffff;
-            --success: #4caf50;
-            --bg-overlay: rgba(0, 20, 8, 0.80);
-            --card-bg: rgba(255, 255, 255, 0.12);
+        :root {
+            --momo-yellow: #FFCC00;
+            --momo-dark: #333333;
         }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
+        .starlink-black {
+            background-color: #000000;
         }
-        
-        html,
-        body {
-            overflow-x: hidden;
-            max-width: 100%;
-            -webkit-text-size-adjust: 100%;
+        .momo-yellow-bg {
+            background-color: var(--momo-yellow);
         }
-        
-        body {
-            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: linear-gradient(var(--bg-overlay), var(--bg-overlay)), url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=1000&auto=format&fit=crop');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            min-height: 100vh;
-            min-height: 100dvh;
-            color: white;
-            line-height: 1.6;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));
+        .momo-gradient {
+            background: linear-gradient(135deg, var(--momo-yellow) 0%, #FFD633 100%);
         }
-        
-        header {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            padding: calc(30px + env(safe-area-inset-top)) 5% 18px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+        .card-shadow {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
         }
-        
-        .logo {
-            font-size: 26px;
-            font-weight: 800;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            transition: transform 0.3s ease;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-        
-        .logo:hover {
-            transform: scale(1.05);
-        }
-        
-        .logo .cabs {
-            color: var(--cabs-green);
-        }
-        
-        .logo .flex-loan {
-            color: var(--white);
-            margin-left: 8px;
-            font-weight: 400;
-            font-size: 22px;
-            opacity: 0.9;
-        }
-        
-        .logo img {
-            height: 38px;
-            width: auto;
-            border-radius: 8px;
-            margin-right: 8px;
-        }
-        
-        .success-container {
-            max-width: 450px;
-            width: 100%;
-            text-align: center;
-            animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        
-        @keyframes slideUp {
-            from {
-                opacity: 0;
-                transform: translateY(60px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        .success-card {
-            background: var(--card-bg);
-            backdrop-filter: blur(30px);
-            -webkit-backdrop-filter: blur(30px);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            border-radius: 35px;
-            padding: 50px 35px;
-            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.6);
-        }
-        
-        .success-icon {
-            width: 100px;
-            height: 100px;
-            background: var(--cabs-deep);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 30px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
-            border: 2px solid rgba(17, 187, 74, 0.35);
-            animation: scaleIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-        
-        @keyframes scaleIn {
-            from {
-                transform: scale(0);
-                opacity: 0;
-            }
-            to {
-                transform: scale(1);
-                opacity: 1;
-            }
-        }
-        
-        .checkmark {
-            font-size: 60px;
-            color: var(--cabs-green);
-            font-weight: 700;
-        }
-        
-        .status-badge {
-            display: inline-block;
-            background: rgba(17, 187, 74, 0.15);
-            border: 1px solid var(--cabs-green);
-            color: var(--cabs-green);
-            padding: 8px 18px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 700;
-            text-transform: uppercase;
-            margin-bottom: 20px;
-            letter-spacing: 1px;
-        }
-        
-        h2 {
-            font-size: 28px;
-            font-weight: 700;
-            margin-bottom: 15px;
-            color: var(--white);
-        }
-        
-        .success-message {
-            font-size: 15px;
-            color: rgba(255, 255, 255, 0.85);
-            line-height: 1.8;
-            margin-bottom: 30px;
-            font-weight: 300;
-            max-width: 360px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-        
-        .details-box {
-            background: rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(17, 187, 74, 0.25);
-            border-radius: 20px;
-            padding: 22px 20px;
-            margin-bottom: 30px;
-            text-align: left;
-        }
-        
-        .detail-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 0;
-            border-bottom: 1px dashed rgba(255, 255, 255, 0.15);
-            font-size: 14px;
-        }
-        
-        .detail-row:last-child {
-            border-bottom: none;
-        }
-        
-        .detail-label {
-            color: var(--cabs-green);
-            font-weight: 600;
-        }
-        
-        .detail-value {
-            color: rgba(255, 255, 255, 0.9);
-            font-weight: 600;
-            text-align: right;
-        }
-        
-        .action-buttons {
-            display: flex;
-            gap: 15px;
-            flex-direction: column;
-        }
-        
-        .btn {
-            padding: 18px 30px;
-            border: none;
-            border-radius: 18px;
-            font-size: 15px;
-            font-weight: 800;
+        .package-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
             cursor: pointer;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-block;
-            font-family: inherit;
         }
-        
-        .btn-primary {
-            background: var(--white);
-            color: var(--cabs-deep);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        .package-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
         }
-        
-        .btn-primary:hover {
-            background: var(--cabs-green);
-            color: var(--white);
-            transform: translateY(-2px);
+        .package-card.selected {
+            border: 2px solid #000;
+            background-color: #f8fafc;
         }
-        
-        .btn-secondary {
-            background: transparent;
-            color: var(--white);
-            border: 2px solid rgba(255, 255, 255, 0.3);
-        }
-        
-        .btn-secondary:hover {
-            border-color: var(--cabs-green);
-            background: rgba(17, 187, 74, 0.1);
-            transform: translateY(-2px);
-        }
-        
-        footer {
-            margin-top: 40px;
-            font-size: 12px;
-            opacity: 0.4;
-            letter-spacing: 0.8px;
-        }
-        
-        @media (max-width: 480px) {
-            .success-card {
-                padding: 40px 25px;
-            }
-            h2 {
-                font-size: 24px;
-            }
-            .success-icon {
-                width: 88px;
-                height: 88px;
-            }
-            .checkmark {
-                font-size: 50px;
-            }
-            .logo {
-                font-size: 24px;
-            }
-            .logo .flex-loan {
-                font-size: 20px;
-            }
-        }
-        
-        @media (max-width: 370px) {
-            .success-card {
-                padding: 34px 22px;
-            }
-            .logo {
-                font-size: 22px;
-            }
-            .logo .flex-loan {
-                font-size: 18px;
-            }
-            .success-icon {
-                width: 80px;
-                height: 80px;
-            }
-            .checkmark {
-                font-size: 46px;
-            }
-        }
-        
-        @media (orientation: landscape) and (max-height: 500px) {
-            header {
-                position: static;
-                padding: 8px 5% 8px;
-            }
-            body {
-                padding: 8px 20px;
-            }
-            .success-card {
-                padding: 28px 26px;
-            }
-            .success-icon {
-                width: 64px;
-                height: 64px;
-                margin-bottom: 18px;
-            }
-            .checkmark {
-                font-size: 40px;
-            }
-            .success-message {
-                margin-bottom: 20px;
-            }
-            .details-box {
-                margin-bottom: 20px;
-                padding: 16px;
-            }
-            footer {
-                margin-top: 16px;
-            }
+        body {
+            padding-top: 60px;
+            padding-bottom: 70px;
         }
     </style>
 </head>
-
-<body>
-
-    <header>
-        <a class="logo" href="index.html">
-            <img src="https://applycabsloans.netlify.app/cabslogo.jpeg" alt="CABS logo">
-            <span class="cabs">CABS</span><span class="flex-loan">Flex Loan</span>
-        </a>
+<body class="bg-gray-50">
+    <!-- Fixed Header -->
+    <header class="bg-black text-white shadow-sm fixed top-0 left-0 right-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between">
+            <a href="index.html" data-index-nav="home" class="flex items-center gap-3">
+                <div class="flex items-center gap-2">
+                    <img src="starlink_logo.png" alt="Starlink" class="h-8">
+                    <span class="text-gray-600 text-xl font-light">|</span>
+                    <img src="mtn_logo.png" alt="MTN" class="h-8">
+                </div>
+                <span class="text-sm border-l pl-2 ml-2 border-gray-600 hidden sm:inline font-black uppercase tracking-tighter">Starlink + MTN Benin</span>
+            </a>
+            <nav class="hidden md:flex gap-6 items-center">
+                <a href="index.html" data-index-nav="status" class="text-gray-300 hover:text-white flex items-center gap-2">
+                    <i class="uil uil-wifi"></i> <span>Status</span>
+                </a>
+                <a href="index.html" data-index-nav="plans" class="text-gray-300 hover:text-white flex items-center gap-2">
+                    <i class="uil uil-home"></i> <span>Plans</span>
+                </a>
+                <a href="index.html" data-index-nav="orders" class="text-gray-300 hover:text-white flex items-center gap-2">
+                    <i class="uil uil-list-ul"></i> <span>Orders</span>
+                </a>
+                <a href="tel:+2290197000000" class="text-yellow-400 hover:text-yellow-300 flex items-center gap-1.5 text-sm font-bold">
+                    <i class="uil uil-phone"></i> <span>+229 01 97 00 00 00</span>
+                </a>
+            </nav>
+        </div>
     </header>
 
-    <div class="success-container">
-        <div class="success-card">
-            <div class="success-icon">
-                <div class="checkmark">&#10003;</div>
-            </div>
-
-            <div class="status-badge">Verified &amp; Approved</div>
-
-            <h2>Application Approved!</h2>
-
-            <p class="success-message">
-                Your account has been successfully verified and your Flex Loan application has been approved. Your funds will be transferred to your registered account within 24 hours.
-            </p>
-
-            <div class="details-box" id="detailsBox">
-                <div class="detail-row">
-                    <span class="detail-label">Status</span>
-                    <span class="detail-value">&#10003; Approved</span>
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-2 py-2">
+        <div class="flex items-center justify-center min-h-[calc(100vh-200px)]">
+            <div class="w-full max-w-2xl bg-white rounded-2xl card-shadow overflow-hidden border border-gray-100">
+                <!-- Failure Header -->
+                <div class="bg-red-500 p-8 text-center text-white">
+                    <div class="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="uil uil-times text-5xl"></i>
+                    </div>
+                    <h1 class="text-3xl font-bold">Transaction Failed</h1>
+                    <p class="text-red-100 mt-2">We were unable to process your payment at this time.</p>
                 </div>
-                <div class="detail-row">
-                    <span class="detail-label">Verification</span>
-                    <span class="detail-value">&#10003; Complete</span>
-                </div>
-                <div class="detail-row">
-                    <span class="detail-label">Next Step</span>
-                    <span class="detail-value">Fund Transfer</span>
-                </div>
-            </div>
 
-            <div class="action-buttons">
-                <button class="btn btn-primary" onclick="location.href='index.html'">Return to Home</button>
-                <button class="btn btn-secondary" onclick="window.print()">Print Confirmation</button>
+                <!-- Order Details -->
+                <div class="p-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <h3 class="text-gray-500 text-sm uppercase tracking-wider mb-1">Customer</h3>
+                            <p id="customerPhone" class="text-lg font-bold text-gray-800">+229 01 97 12 34 56</p>
+                        </div>
+                        <div>
+                            <h3 class="text-gray-500 text-sm uppercase tracking-wider mb-1">Order ID</h3>
+                            <p id="orderId" class="text-lg font-bold text-gray-800">#MC-00077</p>
+                        </div>
+                        <div>
+                            <h3 class="text-gray-500 text-sm uppercase tracking-wider mb-1">Data Plan</h3>
+                            <p id="planName" class="text-lg font-bold text-gray-800">Starter</p>
+                        </div>
+                        <div>
+                            <h3 class="text-gray-500 text-sm uppercase tracking-wider mb-1">Amount</h3>
+                            <p id="planAmount" class="text-lg font-bold text-gray-800">400 FCFA</p>
+                        </div>
+                        <div>
+                            <h3 class="text-gray-500 text-sm uppercase tracking-wider mb-1">Device ID</h3>
+                            <p class="text-lg font-bold text-gray-800">DEV_1797314827</p>
+                        </div>
+                        <div>
+                            <h3 class="text-gray-500 text-sm uppercase tracking-wider mb-1">Status</h3>
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-red-100 text-red-800">
+                                Failed
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="bg-orange-50 rounded-xl p-6 border border-orange-100 mb-8">
+                        <div class="flex gap-4">
+                            <i class="uil uil-exclamation-triangle text-2xl text-orange-600"></i>
+                            <div>
+                                <h4 class="font-bold text-orange-900">What happened?</h4>
+                                <p class="text-orange-800 text-sm mt-1">
+                                    The transaction was declined by MTN Benin. Please ensure you have sufficient MoMo balance in FCFA and try again, or contact support at 
+                                    <a href="tel:+2290197000000" class="underline font-bold">+229 01 97 00 00 00</a>.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button type="button" data-index-nav="retry" class="flex-1 bg-black text-white text-center font-bold py-4 rounded-xl hover:bg-gray-800 transition cursor-pointer">
+                            Try Again
+                        </button>
+                        <button type="button" data-index-nav="status" class="flex-1 bg-gray-100 text-gray-800 text-center font-bold py-4 rounded-xl hover:bg-gray-200 transition cursor-pointer">
+                            Back to Status
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
+    </main>
 
-    <footer>
-        <p>&copy; 2026 CABS, a member of the Old Mutual Group &bull; Zimbabwe. All rights reserved.</p>
-    </footer>
+    <!-- Fixed Bottom Navigation -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-2xl z-50">
+        <div class="max-w-7xl mx-auto px-2 py-1 flex justify-around items-center">
+            <a href="index.html" data-index-nav="status" class="flex flex-col items-center gap-1 text-gray-600 hover:text-gray-900 transition-all">
+                <i class="uil uil-wifi text-2xl"></i>
+                <span class="text-xs font-semibold">Status</span>
+            </a>
 
-    <!-- Start of Tawk.to Script -->
-    <script type="text/javascript">
-        var Tawk_API = Tawk_API || {},
-            Tawk_LoadStart = new Date();
-        (function() {
-            var s1 = document.createElement("script"),
-                s0 = document.getElementsByTagName("script")[0];
-            s1.async = true;
-            s1.src = 'https://embed.tawk.to/6a5c34ea1c52dc1d4c7edce5/default';
-            s1.charset = 'UTF-8';
-            s1.setAttribute('crossorigin', '*');
-            s0.parentNode.insertBefore(s1, s0);
-        })();
+            <a href="index.html" data-index-nav="plans" class="flex flex-col items-center gap-1 text-gray-600 hover:text-gray-900 transition-all">
+                <i class="uil uil-shopping-bag text-2xl"></i>
+                <span class="text-xs font-semibold">Plans</span>
+            </a>
+
+            <a href="tel:+2290197000000" class="flex flex-col items-center gap-1 text-gray-600 hover:text-blue-600 transition-all">
+                <i class="uil uil-phone text-2xl"></i>
+                <span class="text-xs font-semibold">Contact</span>
+            </a>
+
+            <a href="index.html" data-index-nav="settings" class="flex flex-col items-center gap-1 text-gray-600 hover:text-blue-600 transition-all">
+                <i class="uil uil-setting text-2xl"></i>
+                <span class="text-xs font-semibold">Settings</span>
+            </a>
+        </div>
+    </nav>
+
+    <script>
+        // Populate order summary from URL query params if passed from previous pages
+        const urlParams = new URLSearchParams(window.location.search);
+        const phoneParam = urlParams.get('phone');
+        const planParam = urlParams.get('plan');
+        const priceParam = urlParams.get('price');
+
+        if (phoneParam) document.getElementById('customerPhone').textContent = phoneParam;
+        if (planParam) document.getElementById('planName').textContent = planParam;
+        if (priceParam) document.getElementById('planAmount').textContent = priceParam;
+
+        function getIndexTargetUrl(section) {
+            const params = new URLSearchParams(window.location.search);
+            if (section) {
+                params.set('section', section);
+            }
+            const queryString = params.toString();
+            return queryString ? `index.html?${queryString}` : 'index.html';
+        }
+
+        document.querySelectorAll('[data-index-nav]').forEach((control) => {
+            const section = control.getAttribute('data-index-nav');
+            if (control.tagName === 'A') {
+                control.href = getIndexTargetUrl(section);
+            }
+            control.addEventListener('click', (event) => {
+                event.preventDefault();
+                window.location.href = getIndexTargetUrl(section);
+            });
+        });
     </script>
-    <!-- End of Tawk.to Script -->
-
 </body>
-
 </html>

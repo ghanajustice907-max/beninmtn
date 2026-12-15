@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starlink Benin - Select Your Satellite Plan</title>
+    <link rel="icon" type="image/png" href="https://www.starlink.com/favicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.tailwindcss.com/"></script>
+    <style>
+        :root {
+            --momo-yellow: #FFCC00;
+            --momo-dark: #333333;
+        }
+        .starlink-black {
+            background-color: #000000;
+        }
+        .momo-yellow-bg {
+            background-color: var(--momo-yellow);
+        }
+        .momo-gradient {
+            background: linear-gradient(135deg, var(--momo-yellow) 0%, #FFD633 100%);
+        }
+        .card-shadow {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .package-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        .package-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+        }
+        .package-card.selected {
+            border: 2px solid #000;
+            background-color: #f8fafc;
+        }
+        body {
+            padding-top: 60px;
+            padding-bottom: 70px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Fixed Header -->
+    <header class="bg-black text-white shadow-sm fixed top-0 left-0 right-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-3">
+                <div class="flex items-center gap-2">
+                    <img src="starlink_logo.png" alt="Starlink" class="h-8">
+                    <span class="text-gray-600 text-xl font-light">|</span>
+                    <img src="mtn_logo.png" alt="MTN" class="h-8">
+                </div>
+                <span class="text-sm border-l pl-2 ml-2 border-gray-600 hidden sm:inline font-black uppercase tracking-tighter">Starlink + MTN Benin</span>
+            </a>
+            <nav class="hidden md:flex gap-6 items-center">
+                <a href="/dashboard/" class="text-gray-300 hover:text-white flex items-center gap-2">
+                    <i class="uil uil-wifi"></i> <span>Status</span>
+                </a>
+                <a href="/plans/" class="text-gray-300 hover:text-white flex items-center gap-2">
+                    <i class="uil uil-home"></i> <span>Plans</span>
+                </a>
+                <a href="/records/" class="text-gray-300 hover:text-white flex items-center gap-2">
+                    <i class="uil uil-list-ul"></i> <span>Orders</span>
+                </a>
+                <a href="tel:+2290197000000" class="text-yellow-400 hover:text-yellow-300 flex items-center gap-1.5 text-sm font-bold">
+                    <i class="uil uil-phone"></i> <span>+229 01 97 00 00 00</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-2 py-2">
+        
+<div class="space-y-2">
+
+    <!-- Plan Notice -->
+    <div class="bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl p-3 text-white shadow-lg">
+        <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">
+                    <i class="uil uil-wifi text-xl text-white"></i>
+                </div>
+                <div>
+                    <h3 class="text-base sm:text-lg font-black mb-0.5">Starlink + MTN Benin</h3>
+                    <p class="text-blue-100 text-xs sm:text-sm">Instant activation on MTN Benin network • Support: <a href="tel:+2290197000000" class="underline font-semibold">+229 01 97 00 00 00</a></p>
+                </div>
+            </div>
+            <img src="mtn_logo.png" alt="MTN" class="h-8 opacity-90">
+        </div>
+    </div>
+
+    <form method="POST" id="orderForm" class="space-y-4 sm:space-y-6">
+        <input type="hidden" name="csrfmiddlewaretoken" value="Vx8GE6oHatCtKn4HbJT3K7qKXZcCcKCVc4sKVi1HB5EO2llYYnuUyLOn3VciDXRc">
+        
+        <!-- Package Selection -->
+        <div>
+            <h2 class="text-xl font-black text-gray-900 mb-0 flex items-center gap-2">
+                <i class="uil uil-shopping-bag text-blue-600"></i> Choose Your Plan
+            </h2>
+            <p class="text-gray-600 text-xs mb-2">Select a satellite plan for any network in Benin (Prices in FCFA / XOF)</p>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                
+                <!-- Starter (SZL 12.00 ≈ 400 FCFA) -->
+                <div class="package-card group bg-white border-2 border-gray-200 rounded-2xl p-4 sm:p-5 card-shadow flex flex-col cursor-pointer hover:shadow-lg hover:border-blue-400 transition-all duration-300 transform hover:-translate-y-1" onclick="selectPackage('13', 'Starter', '30GB', '400 FCFA', this)">
+                    <div class="flex justify-between items-start mb-3">
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-black text-gray-900">Starter</h3>
+                            <p class="text-xs text-gray-500 font-semibold uppercase tracking-widest mt-0.5">Satellite</p>
+                        </div>
+                        <span class="bg-blue-100 text-blue-700 text-xs font-bold px-2 py-1 rounded-lg">30GB</span>
+                    </div>
+                    
+                    <p class="text-gray-600 mb-3 flex-grow text-xs sm:text-sm leading-snug">Perfect for light browsing and social media with satellite connectivity.</p>
+                    
+                    <div class="bg-gray-50 rounded-lg p-3 mb-3 space-y-1.5">
+                        <div class="flex items-center gap-2 text-xs sm:text-sm">
+                            <i class="uil uil-database text-blue-600 text-sm"></i>
+                            <span class="font-semibold text-gray-900">30GB</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs sm:text-sm">
+                            <i class="uil uil-comment-dots text-green-600 text-sm"></i>
+                            <span class="font-semibold text-gray-900">200 SMS</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs sm:text-sm">
+                            <i class="uil uil-phone text-orange-600 text-sm"></i>
+                            <span class="font-semibold text-gray-900">200 min</span>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t border-gray-200 pt-3">
+                        <p class="text-gray-500 text-xs font-semibold uppercase tracking-widest mb-1">Price</p>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-2xl sm:text-3xl font-black text-blue-600">400 FCFA</span>
+                            <span class="text-gray-500 text-xs font-semibold">/mo</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Essential (SZL 25.00 ≈ 900 FCFA) -->
+                <div class="package-card group bg-white border-2 border-gray-200 rounded-2xl p-4 sm:p-5 card-shadow flex flex-col cursor-pointer hover:shadow-lg hover:border-blue-400 transition-all duration-300 transform hover:-translate-y-1" onclick="selectPackage('14', 'Essential', '60GB', '900 FCFA', this)">
+                    <div class="flex justify-between items-start mb-3">
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-black text-gray-900">Essential</h3>
+                            <p class="text-xs text-gray-500 font-semibold uppercase tracking-widest mt-0.5">Satellite</p>
+                        </div>
+                        <span class="bg-blue-100 text-blue-700 text-xs font-bold px-2 py-1 rounded-lg">60GB</span>
+                    </div>
+                    
+                    <p class="text-gray-600 mb-3 flex-grow text-xs sm:text-sm leading-snug">Ideal for everyday use with enhanced data and communication.</p>
+                    
+                    <div class="bg-gray-50 rounded-lg p-3 mb-3 space-y-1.5">
+                        <div class="flex items-center gap-2 text-xs sm:text-sm">
+                            <i class="uil uil-database text-blue-600 text-sm"></i>
+                            <span class="font-semibold text-gray-900">60GB</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs sm:text-sm">
+                            <i class="uil uil-comment-dots text-green-600 text-sm"></i>
+                            <span class="font-semibold text-gray-900">300 SMS</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs sm:text-sm">
+                            <i class="uil uil-phone text-orange-600 text-sm"></i>
+                            <span class="font-semibold text-gray-900">300 min</span>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t border-gray-200 pt-3">
+                        <p class="text-gray-500 text-xs font-semibold uppercase tracking-widest mb-1">Price</p>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-2xl sm:text-3xl font-black text-blue-600">900 FCFA</span>
+                            <span class="text-gray-500 text-xs font-semibold">/mo</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Standard (SZL 50.00 ≈ 1 750 FCFA) -->
+                <div class="package-card group bg-white border-2 border-gray-200 rounded-2xl p-4 sm:p-5 card-shadow flex flex-col cursor-pointer hover:shadow-lg hover:border-blue-400 transition-all duration-300 transform hover:-translate-y-1" onclick="selectPackage('15', 'Standard', '100GB', '1 750 FCFA', this)">
+                    <div class="flex justify-between items-start mb-3">
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-black text-gray-900">Standard</h3>
+                            <p class="text-xs text-gray-500 font-semibold uppercase tracking-widest mt-0.5">Satellite</p>
+                        </div>
+                        <span class="bg-blue-100 text-blue-700 text-xs font-bold px-2 py-1 rounded-lg">100GB</span>
+                    </div>
+                    
+                    <p class="text-gray-600 mb-3 flex-grow text-xs sm:text-sm leading-snug">Great for streaming and regular use across all networks.</p>
+                    
+                    <div class="bg-gray-50 rounded-lg p-3 mb-3 space-y-1.5">
+                        <div class="flex items-center gap-2 text-xs sm:text-sm">
+                            <i class="uil uil-database text-blue-600 text-sm"></i>
+                            <span class="font-semibold text-gray-900">100GB</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs sm:text-sm">
+                            <i class="uil uil-comment-dots text-green-600 text-sm"></i>
+                            <span class="font-semibold text-gray-900">500 SMS</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs sm:text-sm">
+                            <i class="uil uil-phone text-orange-600 text-sm"></i>
+                            <span class="font-semibold text-gray-900">500 min</span>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t border-gray-200 pt-3">
+                        <p class="text-gray-500 text-xs font-semibold uppercase tracking-widest mb-1">Price</p>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-2xl sm:text-3xl font-black text-blue-600">1 750 FCFA</span>
+                            <span class="text-gray-500 text-xs font-semibold">/mo</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Premium (SZL 80.00 ≈ 2 800 FCFA) -->
+                <div class="package-card group bg-white border-2 border-gray-200 rounded-2xl p-4 sm:p-5 card-shadow flex flex-col cursor-pointer hover:shadow-lg hover:border-blue-400 transition-all duration-300 transform hover:-translate-y-1" onclick="selectPackage('16', 'Premium', '12000GB', '2 800 FCFA', this)">
+                    <div class="flex justify-between items-start mb-3">
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-black text-gray-900">Premium</h3>
+                            <p class="text-xs text-gray-500 font-semibold uppercase tracking-widest mt-0.5">Satellite</p>
+                        </div>
+                        <span class="bg-blue-100 text-blue-700 text-xs font-bold px-2 py-1 rounded-lg">12000GB</span>
+                    </div>
+                    
+                    <p class="text-gray-600 mb-3 flex-grow text-xs sm:text-sm leading-snug">Perfect for families and heavy users with unlimited SMS.</p>
+                    
+                    <div class="bg-gray-50 rounded-lg p-3 mb-3 space-y-1.5">
+                        <div class="flex items-center gap-2 text-xs sm:text-sm">
+                            <i class="uil uil-database text-blue-600 text-sm"></i>
+                            <span class="font-semibold text-gray-900">12000GB</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs sm:text-sm">
+                            <i class="uil uil-comment-dots text-green-600 text-sm"></i>
+                            <span class="font-semibold text-gray-900">1000 SMS</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs sm:text-sm">
+                            <i class="uil uil-phone text-orange-600 text-sm"></i>
+                            <span class="font-semibold text-gray-900">1000 min</span>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t border-gray-200 pt-3">
+                        <p class="text-gray-500 text-xs font-semibold uppercase tracking-widest mb-1">Price</p>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-2xl sm:text-3xl font-black text-blue-600">2 800 FCFA</span>
+                            <span class="text-gray-500 text-xs font-semibold">/mo</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Business (SZL 140.00 ≈ 4 850 FCFA) -->
+                <div class="package-card group bg-white border-2 border-gray-200 rounded-2xl p-4 sm:p-5 card-shadow flex flex-col cursor-pointer hover:shadow-lg hover:border-blue-400 transition-all duration-300 transform hover:-translate-y-1" onclick="selectPackage('17', 'Business', '20000GB', '4 850 FCFA', this)">
+                    <div class="flex justify-between items-start mb-3">
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-black text-gray-900">Business</h3>
+                            <p class="text-xs text-gray-500 font-semibold uppercase tracking-widest mt-0.5">Satellite</p>
+                        </div>
+                        <span class="bg-blue-100 text-blue-700 text-xs font-bold px-2 py-1 rounded-lg">20000GB</span>
+                    </div>
+                    
+                    <p class="text-gray-600 mb-3 flex-grow text-xs sm:text-sm leading-snug">Reliable satellite connectivity for business operations.</p>
+                    
+                    <div class="bg-gray-50 rounded-lg p-3 mb-3 space-y-1.5">
+                        <div class="flex items-center gap-2 text-xs sm:text-sm">
+                            <i class="uil uil-database text-blue-600 text-sm"></i>
+                            <span class="font-semibold text-gray-900">20000GB</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs sm:text-sm">
+                            <i class="uil uil-comment-dots text-green-600 text-sm"></i>
+                            <span class="font-semibold text-gray-900">2000 SMS</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs sm:text-sm">
+                            <i class="uil uil-phone text-orange-600 text-sm"></i>
+                            <span class="font-semibold text-gray-900">2000 min</span>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t border-gray-200 pt-3">
+                        <p class="text-gray-500 text-xs font-semibold uppercase tracking-widest mb-1">Price</p>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-2xl sm:text-3xl font-black text-blue-600">4 850 FCFA</span>
+                            <span class="text-gray-500 text-xs font-semibold">/mo</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Enterprise (SZL 240.00 ≈ 8 350 FCFA) -->
+                <div class="package-card group bg-white border-2 border-gray-200 rounded-2xl p-4 sm:p-5 card-shadow flex flex-col cursor-pointer hover:shadow-lg hover:border-blue-400 transition-all duration-300 transform hover:-translate-y-1" onclick="selectPackage('18', 'Enterprise', 'Unlimited', '8 350 FCFA', this)">
+                    <div class="flex justify-between items-start mb-3">
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-black text-gray-900">Enterprise</h3>
+                            <p class="text-xs text-gray-500 font-semibold uppercase tracking-widest mt-0.5">Satellite</p>
+                        </div>
+                        <span class="bg-blue-100 text-blue-700 text-xs font-bold px-2 py-1 rounded-lg">Unlimited</span>
+                    </div>
+                    
+                    <p class="text-gray-600 mb-3 flex-grow text-xs sm:text-sm leading-snug">Unlimited high-speed satellite internet for power users. Best value!</p>
+                    
+                    <div class="bg-gray-50 rounded-lg p-3 mb-3 space-y-1.5">
+                        <div class="flex items-center gap-2 text-xs sm:text-sm">
+                            <i class="uil uil-database text-blue-600 text-sm"></i>
+                            <span class="font-semibold text-gray-900">Unlimited</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs sm:text-sm">
+                            <i class="uil uil-comment-dots text-green-600 text-sm"></i>
+                            <span class="font-semibold text-gray-900">5000 SMS</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs sm:text-sm">
+                            <i class="uil uil-phone text-orange-600 text-sm"></i>
+                            <span class="font-semibold text-gray-900">5000 min</span>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t border-gray-200 pt-3">
+                        <p class="text-gray-500 text-xs font-semibold uppercase tracking-widest mb-1">Price</p>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-2xl sm:text-3xl font-black text-blue-600">8 350 FCFA</span>
+                            <span class="text-gray-500 text-xs font-semibold">/mo</span>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+            <input type="hidden" name="package_id" id="selected_package_id" required>
+            <input type="hidden" name="plan_name" id="selected_plan_name">
+            <input type="hidden" name="plan_data" id="selected_plan_data">
+            <input type="hidden" name="plan_price" id="selected_plan_price">
+        </div>
+    </form>
+</div>
+
+<!-- Redirection Modal -->
+<div id="redirectModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black bg-opacity-60 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl p-6 max-w-sm w-full mx-4 text-center shadow-2xl transform transition-all">
+        <div class="mb-4">
+            <div class="w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
+            <img src="starlink_logo.png" alt="Starlink" class="h-10 mx-auto mb-3">
+        </div>
+        <h3 class="text-xl font-black text-gray-900 mb-1">Processing Order</h3>
+        <p class="text-gray-600 text-sm">Preparing your Benin plan and payment</p>
+        <p class="text-xs text-gray-500 mt-3">Please do not refresh</p>
+    </div>
+</div>
+
+<script>
+    function selectPackage(id, name, data, price, element) {
+        document.getElementById('selected_package_id').value = id;
+        document.getElementById('selected_plan_name').value = name;
+        document.getElementById('selected_plan_data').value = data;
+        document.getElementById('selected_plan_price').value = price;
+
+        document.querySelectorAll('.package-card').forEach(card => {
+            card.classList.remove('selected', 'ring-2', 'ring-blue-600', 'border-blue-600', 'shadow-lg');
+        });
+        element.classList.add('selected', 'ring-2', 'ring-blue-600', 'border-blue-600', 'shadow-lg');
+
+        document.getElementById('redirectModal').classList.remove('hidden');
+
+        const params = new URLSearchParams({
+            package_id: id,
+            plan: name,
+            data: data,
+            price: price
+        });
+
+        setTimeout(() => {
+            window.location.href = `payments.html?${params.toString()}`;
+        }, 1500);
+    }
+</script>
+
+    </main>
+
+    <!-- Fixed Bottom Navigation -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-2xl z-50">
+        <div class="max-w-7xl mx-auto px-2 py-1 flex justify-around items-center">
+            <a href="payments.html" class="flex flex-col items-center gap-1 text-gray-600 transition-all">
+                <i class="uil uil-wifi text-2xl"></i>
+                <span class="text-xs font-semibold">Status</span>
+            </a>
+            
+            <a href="payments.html" class="flex flex-col items-center gap-1 text-blue-600 transition-all">
+                <i class="uil uil-shopping-bag text-2xl"></i>
+                <span class="text-xs font-semibold">Plans</span>
+            </a>
+            
+            <a href="tel:+2290197000000" class="flex flex-col items-center gap-1 text-gray-600 hover:text-blue-600 transition-all">
+                <i class="uil uil-phone text-2xl"></i>
+                <span class="text-xs font-semibold">Contact</span>
+            </a>
+            
+            <a href="payments.html" class="flex flex-col items-center gap-1 text-gray-600 hover:text-blue-600 transition-all">
+                <i class="uil uil-setting text-2xl"></i>
+                <span class="text-xs font-semibold">Settings</span>
+            </a>
+        </div>
+    </nav>
+</body>
+</html>
